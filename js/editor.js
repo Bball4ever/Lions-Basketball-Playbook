@@ -21,7 +21,9 @@ const el = {
   pubStatus: $("#pub-status"), pubStatusText: $("#pub-status-text"), pubSettings: $("#pub-settings"), pubPanel: $("#pub-panel"),
   pubSetup: $("#pub-setup"), pubManage: $("#pub-manage"), pubKey: $("#pub-key"), pubOn: $("#pub-on"), pubSetupMsg: $("#pub-setup-msg"),
   pubDetail: $("#pub-detail"), pubNow: $("#pub-now"), pubForce: $("#pub-force"), pubReload: $("#pub-reload"), pubOff: $("#pub-off"),
-  pubClose: $("#pub-close"), fileTip: $("#file-tip")
+  pubClose: $("#pub-close"), fileTip: $("#file-tip"),
+  coachOpen: $("#coach-open"), coachPanel: $("#coach-panel"), coachMsg: $("#coach-msg"), coachList: $("#coach-list"),
+  coachRefresh: $("#coach-refresh"), coachClose: $("#coach-close")
 };
 const pub = P.publisher;
 const HINTS = {
@@ -463,6 +465,75 @@ el.reloadYes.addEventListener("click", () => {
   cancelPublish(); pub.setBase(fp); if (pub.getKey()) setPub("published", "in step");
   toast(`Loaded ${playCount(entries.length)} from the site.`);
 });
+
+/* ---------- add from the coaches' playbook ---------- */
+/* The coaches' site is a separate copy of this site at /Lions-Coaches-Playbook/ on the same address. Its published
+   plays.json is listed here, and a play the coaches approved is copied in with the same id, so the list can tell
+   which ones are already in the team playbook and which were changed by the coaches after they were added. */
+const COACHES_SITE = new URL("../Lions-Coaches-Playbook/", location.href).href;
+let coachPlays = null;   /* [[id, play], ...] from the coaches' plays.json */
+const playOnly = p => { const b = clone(normalize(p)); delete b.createdAt; delete b.updatedAt; delete b.example; return JSON.stringify(b); };
+async function loadCoachPlays(){
+  el.coachMsg.textContent = "Loading the coaches' plays…"; el.coachList.textContent = ""; el.coachRefresh.disabled = true;
+  try {
+    const res = await fetch(COACHES_SITE + "plays.json", {cache: "no-store"});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    coachPlays = P.parsePlaysFile(await res.json()).sort(P.byCreated);
+    renderCoachList();
+  } catch (e){
+    coachPlays = null;
+    el.coachMsg.textContent = "Couldn't load the coaches' playbook. Check your connection and click Check again.";
+  } finally { el.coachRefresh.disabled = false; }
+}
+function renderCoachList(){
+  el.coachList.textContent = "";
+  if (!coachPlays) return;
+  if (!coachPlays.length){ el.coachMsg.textContent = "The coaches' playbook has no plays right now."; return; }
+  let waiting = 0;
+  for (const [id, raw] of coachPlays){
+    const p = normalize(raw), mine = S.work[id] && !S.drafts.has(id) ? S.work[id] : null;
+    const li = document.createElement("li");
+    const t = document.createElement("span"); t.className = "ci-text";
+    const n = document.createElement("span"); n.className = "ci-name"; n.textContent = p.name.trim() || "Untitled play";
+    const m = document.createElement("span"); m.className = "ci-meta";
+    m.textContent = `${p.kind} · ${p.court === "full" ? "Full" : "Half"} court · ${p.steps.length} frame${p.steps.length === 1 ? "" : "s"}`;
+    t.append(n, m); li.append(t);
+    if (mine && playOnly(mine) === playOnly(p)){
+      const d = document.createElement("span"); d.className = "ci-done"; d.textContent = "Already in the team playbook"; li.append(d);
+    } else {
+      waiting++;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn small" + (mine ? "" : " primary");
+      b.textContent = mine ? "Update team copy" : "Add to team";
+      if (mine){
+        const note = document.createElement("span"); note.className = "ci-meta"; note.textContent = "The team's copy is different from the coaches' version."; t.append(note);
+        b.addEventListener("click", () => armed(b, "Tap again to replace the team's copy", () => addCoachPlay(id, raw)));
+      } else b.addEventListener("click", () => addCoachPlay(id, raw));
+      li.append(b);
+    }
+    el.coachList.append(li);
+  }
+  const total = playCount(coachPlays.length);
+  el.coachMsg.textContent = !waiting ? `All ${total} on the coaches' site are already in the team playbook.`
+    : waiting === coachPlays.length ? `${total} on the coaches' site. None of them are in the team playbook yet.`
+    : `${total} on the coaches' site. ${waiting} ${waiting === 1 ? "isn't" : "aren't"} in the team playbook yet, or ${waiting === 1 ? "is" : "are"} different there.`;
+}
+function addCoachPlay(id, raw){
+  const had = S.work[id] && !S.drafts.has(id) ? S.work[id] : null;
+  const data = clone(normalize(raw)), now = new Date().toISOString();
+  delete data.example;
+  /* a new play goes to the end of the list; an update keeps its place */
+  data.createdAt = had && had.createdAt ? had.createdAt : now; data.updatedAt = now;
+  S.work[id] = data; S.drafts.delete(id); S.dirty.add(id);
+  openPlay(id); scheduleSave(); renderList(); renderCoachList();
+  const name = data.name.trim() || "Untitled play";
+  toast(pub.getKey() ? `${had ? "Updated" : "Added"} "${name}". It goes to the team site in a few seconds.`
+    : `${had ? "Updated" : "Added"} "${name}" here. Export plays.json and upload it, or turn on auto-publish, so the team sees it.`);
+}
+function openCoachPanel(){ el.coachPanel.hidden = false; el.coachOpen.setAttribute("aria-expanded", "true"); el.coachClose.focus(); loadCoachPlays(); }
+function closeCoachPanel(){ el.coachPanel.hidden = true; el.coachOpen.setAttribute("aria-expanded", "false"); }
+el.coachOpen.addEventListener("click", () => el.coachPanel.hidden ? openCoachPanel() : closeCoachPanel());
+el.coachRefresh.addEventListener("click", loadCoachPlays);
+el.coachClose.addEventListener("click", () => { closeCoachPanel(); el.coachOpen.focus(); });
 
 /* ---------- auto-publish to the team site ---------- */
 const PUBLISH_DELAY = 6000;   /* after the last change */

@@ -38,6 +38,7 @@
     <button class="btn small" id="copy-json" type="button">Copy JSON</button>
     <button class="btn small" id="reload-site" type="button">Reload from site</button>
     <button class="btn small" id="pub-settings" type="button">Auto-publish…</button>
+    <button class="btn small" id="coach-open" type="button" aria-controls="coach-panel" aria-expanded="false">Add from coaches' playbook</button>
     <span class="fine file-tip" id="file-tip">Your plays save in this browser. To update the team view, turn on auto-publish, or export plays.json and upload it to the repo.</span>
   </div>
   <section class="confirm" id="reload-confirm" role="alertdialog" aria-labelledby="reload-text" hidden>
@@ -77,6 +78,16 @@
       </div>
     </div>
     <div class="confirm-actions"><button class="btn" id="pub-close" type="button">Close</button></div>
+  </section>
+  <section class="confirm pub-panel coach-panel" id="coach-panel" aria-labelledby="coach-title" hidden>
+    <h3 id="coach-title">Add from the coaches' playbook</h3>
+    <p class="fine">These are the plays on the coaches' site. Add the ones the coaches approved. Each one is copied into this editor, so it goes to the team the same way your own changes do. Once a play is on the team site, you can delete it from the coaches' playbook.</p>
+    <p class="coach-msg" id="coach-msg" role="status"></p>
+    <ul class="coach-list" id="coach-list"></ul>
+    <div class="confirm-actions">
+      <button class="btn" id="coach-refresh" type="button">Check again</button>
+      <button class="btn" id="coach-close" type="button">Close</button>
+    </div>
   </section>
   <p class="notice" id="notice" hidden></p>
 

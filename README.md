@@ -34,6 +34,16 @@ If you edit on two devices, each publishes its own copy. When one device notices
 
 The first time the editor opens in a browser, it loads the plays from the site. **Reload from site** in the editor throws away what's saved in that browser and loads the team's plays again, which is handy when you switch computers.
 
+## Adding plays from the coaches' playbook
+
+New plays are drawn and reviewed first on the coaches' site (https://bball4ever.github.io/Lions-Coaches-Playbook/). When the coaches approve one:
+
+1. Open this site's editor and click **Add from coaches' playbook**.
+2. Click **Add to team** next to the approved play. It's copied into the editor and opens on the board.
+3. With auto-publish on, it goes to the team a few seconds later. Otherwise, export `plays.json` and upload it as described above.
+
+Plays already copied over say **Already in the team playbook**. If the coaches' version and the team's copy differ, the button says **Update team copy** and asks you to tap twice before replacing the team's copy. Once a play is on the team site, you can delete it from the coaches' playbook.
+
 ## How it's put together
 
 Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the files as they are.

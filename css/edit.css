@@ -14,6 +14,15 @@ a.btn{text-decoration:none; display:inline-block}
   .play-item{border-color:var(--rule); background:var(--raise)}
 }
 
+/* add from the coaches' playbook */
+.coach-msg{margin:0; font-weight:500!important}
+.coach-list{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.coach-list li{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:8px 10px; border:1px solid var(--rule); border-radius:8px; background:var(--raise)}
+.coach-list .ci-text{flex:1 1 200px; min-width:0; display:grid}
+.coach-list .ci-name{font-weight:600; overflow-wrap:anywhere}
+.coach-list .ci-meta{font-size:13px; color:var(--muted)}
+.coach-list .ci-done{font-size:13.5px; font-weight:600; color:var(--ok)}
+
 /* auto-publish */
 button.status{font-family:var(--body); cursor:pointer}
 button.status:hover{border-color:var(--muted)}
