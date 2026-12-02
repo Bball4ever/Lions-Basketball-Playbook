@@ -7,6 +7,16 @@ a.btn{text-decoration:none; display:inline-block}
 .confirm p{margin:0; font-weight:500}
 .confirm-actions{display:flex; flex-wrap:wrap; gap:8px}
 
+/* dragging plays to change the order */
+.play-list li{display:flex; align-items:stretch; gap:2px; min-width:0}
+.play-list li > .play-item{flex:1 1 auto; min-width:0}
+.pi-drag{flex:none; width:22px; display:grid; place-items:center; padding:0; border:0; border-radius:6px; background:transparent; color:var(--muted); cursor:grab; touch-action:none}
+.pi-drag:hover{background:var(--raise); color:var(--ink)}
+.pi-drag svg{width:10px; height:16px}
+.play-list.sorting,.play-list.sorting *{cursor:grabbing!important; user-select:none; -webkit-user-select:none}
+.play-list.sorting{scroll-snap-type:none!important}   /* or the list snaps back while it scrolls along with a drag */
+.play-list li.dragging .play-item{background:var(--raise); border-color:var(--accent); box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
+
 /* plays scroll sideways above the board on narrow screens */
 @media (max-width:899px){
   .play-list{flex-direction:row; overflow-x:auto; padding-bottom:4px; scroll-snap-type:x proximity}

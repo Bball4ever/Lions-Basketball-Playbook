@@ -39,7 +39,7 @@ const HINTS = {
 const S = {work: {}, known: new Set(), dirty: new Set(), drafts: new Set(), curId: null, tool: "move", loaded: false};
 const cur = () => S.work[S.curId];
 const newId = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const sortedIds = () => Object.keys(S.work).sort((a, b) => String(S.work[a].createdAt).localeCompare(String(S.work[b].createdAt)) || a.localeCompare(b));
+const sortedIds = () => Object.entries(S.work).sort(P.byOrder).map(e => e[0]);
 
 const viewer = P.createViewer(S, cur, {
   tempMarkup, renderTools, renderStepExtra,
@@ -122,10 +122,14 @@ async function fetchSitePlays(){
 function renderAll(){ renderList(); renderMeta(); viewer.renderView(); }
 
 function renderList(){
+  if (drag && drag.moved) return;   /* the list is being dragged; it redraws on drop */
   el.list.textContent = "";
   for (const id of sortedIds()){
     const p = S.work[id];
-    const li = document.createElement("li");
+    const li = document.createElement("li"); li.dataset.id = id;
+    const g = document.createElement("button"); g.type = "button"; g.className = "pi-drag";
+    g.title = "Drag to change the order"; g.setAttribute("aria-label", `Move ${p.name.trim() || "Untitled play"}. Use the arrow keys to move it up or down.`);
+    g.innerHTML = '<svg viewBox="0 0 10 16" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></g></svg>';
     const b = document.createElement("button");
     b.type = "button"; b.className = "play-item" + (id === S.curId ? " on" : "");
     if (id === S.curId) b.setAttribute("aria-current", "true");
@@ -136,12 +140,95 @@ function renderList(){
     m.textContent = `${p.kind} · ${p.court === "full" ? "Full" : "Half"} court · ${nSteps} frame${nSteps === 1 ? "" : "s"}` + (S.drafts.has(id) ? " · not saved yet" : "");
     b.append(n, m);
     b.addEventListener("click", () => openPlay(id));
-    li.append(b); el.list.append(li);
+    li.append(g, b); el.list.append(li);
   }
   const saved = [...S.known].filter(id => S.work[id]).length;
   el.count.textContent = saved ? `(${saved})` : "";
   el.empty.hidden = !(S.loaded && saved === 0);
 }
+/* ---------- changing the order by dragging the list ---------- */
+/* With a mouse, drag any play. On a touch screen, drag by the grip, so the list still scrolls with a finger.
+   The grip also takes the arrow keys. The new order is saved as each play's "order" and published like any edit. */
+let drag = null;
+function applyOrder(ids){
+  let any = false;
+  ids.forEach((id, i) => {
+    const p = S.work[id]; if (!p || p.order === i) return;
+    p.order = i; any = true;
+    if (!S.drafts.has(id)) S.dirty.add(id);
+  });
+  renderList();
+  if (any && S.dirty.size) scheduleSave();
+}
+el.list.addEventListener("pointerdown", e => {
+  if (e.button > 0 || drag) return;
+  const grip = e.target.closest(".pi-drag"), li = e.target.closest("li");
+  if (!li || (!grip && e.pointerType !== "mouse")) return;
+  if (grip) e.preventDefault();
+  drag = {li, pointerId: e.pointerId, x: e.clientX, y: e.clientY, moved: false};
+});
+el.list.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.pointerId) return;
+  if (!drag.moved){
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+    drag.moved = true; drag.li.classList.add("dragging"); el.list.classList.add("sorting");
+    try { el.list.setPointerCapture(e.pointerId); } catch (_){}
+  }
+  e.preventDefault();
+  drag.cx = e.clientX; drag.cy = e.clientY;
+  placeDragged();
+  if (!drag.raf) drag.raf = requestAnimationFrame(dragScroll);
+});
+/* put the dragged play where the pointer is, among the others */
+function placeDragged(){
+  const across = getComputedStyle(el.list).flexDirection === "row", at = across ? drag.cx : drag.cy;
+  let before = null;
+  for (const o of el.list.children){
+    if (o === drag.li) continue;
+    const r = o.getBoundingClientRect();
+    if (at < (across ? r.left + r.width / 2 : r.top + r.height / 2)){ before = o; break; }
+  }
+  if (before !== drag.li.nextElementSibling) el.list.insertBefore(drag.li, before);
+}
+/* while the pointer is held near an edge, keep scrolling so plays that aren't showing can be reached */
+function dragScroll(){
+  if (!drag || !drag.moved) return;
+  const across = getComputedStyle(el.list).flexDirection === "row";
+  let dx = 0, dy = 0;
+  if (across){ const r = el.list.getBoundingClientRect(); dx = drag.cx < r.left + 44 ? -10 : drag.cx > Math.min(r.right, innerWidth) - 44 ? 10 : 0; }
+  else dy = drag.cy < 60 ? -12 : drag.cy > innerHeight - 60 ? 12 : 0;
+  if (dx){ const was = el.list.scrollLeft; el.list.scrollLeft += dx; if (el.list.scrollLeft !== was) placeDragged(); }
+  if (dy){ const was = window.scrollY; window.scrollBy(0, dy); if (window.scrollY !== was) placeDragged(); }
+  drag.raf = requestAnimationFrame(dragScroll);
+}
+function endDrag(e, cancel){
+  if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+  const d = drag; drag = null;
+  if (d.raf) cancelAnimationFrame(d.raf);
+  if (!d.moved) return;
+  d.li.classList.remove("dragging"); el.list.classList.remove("sorting");
+  /* a mouse drag that ends on a play shouldn't also open it */
+  const swallow = ev => { ev.stopPropagation(); ev.preventDefault(); };
+  el.list.addEventListener("click", swallow, {capture: true, once: true});
+  setTimeout(() => el.list.removeEventListener("click", swallow, {capture: true}), 0);
+  if (cancel){ renderList(); return; }
+  applyOrder([...el.list.children].map(li => li.dataset.id));
+}
+el.list.addEventListener("pointerup", e => endDrag(e, false));
+el.list.addEventListener("pointercancel", e => endDrag(e, true));
+el.list.addEventListener("lostpointercapture", e => { if (e.target === el.list && drag && drag.moved) endDrag(e, false); });
+el.list.addEventListener("keydown", e => {
+  const grip = e.target.closest(".pi-drag"); if (!grip) return;
+  const step = {ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1}[e.key]; if (!step) return;
+  e.preventDefault();
+  const ids = sortedIds(), id = grip.closest("li").dataset.id, i = ids.indexOf(id), j = i + step;
+  if (j < 0 || j >= ids.length) return;
+  ids.splice(i, 1); ids.splice(j, 0, id);
+  applyOrder(ids);
+  const again = el.list.querySelector(`li[data-id="${CSS.escape(id)}"] .pi-drag`); if (again) again.focus();
+  toast(`Moved to number ${j + 1} of ${ids.length}.`);
+});
+
 function renderMeta(){
   const p = cur();
   const setVal = (inp, v) => { if (document.activeElement !== inp && inp.value !== v) inp.value = v; };
@@ -472,13 +559,13 @@ el.reloadYes.addEventListener("click", () => {
    which ones are already in the team playbook and which were changed by the coaches after they were added. */
 const COACHES_SITE = new URL("../Lions-Coaches-Playbook/", location.href).href;
 let coachPlays = null;   /* [[id, play], ...] from the coaches' plays.json */
-const playOnly = p => { const b = clone(normalize(p)); delete b.createdAt; delete b.updatedAt; delete b.example; return JSON.stringify(b); };
+const playOnly = p => { const b = clone(normalize(p)); delete b.createdAt; delete b.updatedAt; delete b.example; delete b.order; return JSON.stringify(b); };
 async function loadCoachPlays(){
   el.coachMsg.textContent = "Loading the coaches' plays…"; el.coachList.textContent = ""; el.coachRefresh.disabled = true;
   try {
     const res = await fetch(COACHES_SITE + "plays.json", {cache: "no-store"});
     if (!res.ok) throw new Error("HTTP " + res.status);
-    coachPlays = P.parsePlaysFile(await res.json()).sort(P.byCreated);
+    coachPlays = P.parsePlaysFile(await res.json()).sort(P.byOrder);
     renderCoachList();
   } catch (e){
     coachPlays = null;
@@ -523,6 +610,8 @@ function addCoachPlay(id, raw){
   delete data.example;
   /* a new play goes to the end of the list; an update keeps its place */
   data.createdAt = had && had.createdAt ? had.createdAt : now; data.updatedAt = now;
+  if (had && Number.isFinite(had.order)) data.order = had.order;
+  else data.order = Math.max(-1, ...Object.values(S.work).map(q => Number.isFinite(q.order) ? q.order : -1)) + 1;
   S.work[id] = data; S.drafts.delete(id); S.dirty.add(id);
   openPlay(id); scheduleSave(); renderList(); renderCoachList();
   const name = data.name.trim() || "Untitled play";

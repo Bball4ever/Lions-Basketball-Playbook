@@ -48,6 +48,7 @@ function normalize(d){
   if (p.createdAt) out.createdAt = p.createdAt;
   if (p.updatedAt) out.updatedAt = p.updatedAt;
   if (p.example) out.example = true;
+  if (Number.isFinite(p.order)) out.order = p.order;
   return out;
 }
 
@@ -180,10 +181,14 @@ function parsePlaysFile(data){
   return out;
 }
 const byCreated = (a, b) => String(a[1].createdAt).localeCompare(String(b[1].createdAt)) || a[0].localeCompare(b[0]);
+/* The order set by dragging plays in the editor's list. Plays that were never placed go after the placed ones,
+   oldest first, which is also the whole order before anyone drags. */
+const orderOf = p => Number.isFinite(p.order) ? p.order : Infinity;
+const byOrder = (a, b) => { const x = orderOf(a[1]), y = orderOf(b[1]); return x !== y ? (x < y ? -1 : 1) : byCreated(a, b); };
 
 window.Playbook = Object.assign(window.Playbook || {}, {
   W, HALF_L, FULL_L, RIM, PR, MG, IDS, MOVES, BALL_ACTS, KINDS, PRESETS, PRESETS_FULL,
   r1, clone, dist, clamp, courtLen, bounds, clampPt, newPlayData, normalize, derive, spot, describeAction, switchPairs, readoutLines,
-  bodyFor, exportText, parsePlaysFile, byCreated, FORMAT, VERSION
+  bodyFor, exportText, parsePlaysFile, byCreated, byOrder, FORMAT, VERSION
 });
 })();

@@ -13,6 +13,10 @@ The **Share** button on the site shows the link with a QR code to scan.
 
 ## Updating plays
 
+### Changing the order
+
+In the editor, drag plays up or down in the list on the left. On a phone, drag a play by its ⋮⋮ grip. The team view shows plays in that order within each type. The new order saves and publishes like any other change. New plays, and plays added from the coaches' playbook, start at the end of the list.
+
 ### Auto-publish (recommended)
 
 Turn this on once per computer or phone you edit on. After that, your changes go to the team a few seconds after you stop editing.

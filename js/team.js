@@ -126,7 +126,7 @@ const CHECK_EVERY = 60000;
 const sameFile = (a, b) => (a || "").replace(/"exportedAt":\s*"[^"]*"/, "") === (b || "").replace(/"exportedAt":\s*"[^"]*"/, "");
 let lastText = null, checking = false;
 function applyPlays(text){
-  const entries = P.parsePlaysFile(JSON.parse(text)).map(([id, d]) => [id, P.normalize(d)]).sort(P.byCreated);
+  const entries = P.parsePlaysFile(JSON.parse(text)).map(([id, d]) => [id, P.normalize(d)]).sort(P.byOrder);
   const first = lastText === null;
   const before = curId !== null && plays.has(curId) ? JSON.stringify(plays.get(curId)) : null;
   plays.clear();
