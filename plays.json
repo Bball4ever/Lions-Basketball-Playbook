@@ -1,8 +1,967 @@
 {
  "format": "playbook-board",
  "version": 1,
- "exportedAt": "2026-11-18T15:55:44.576Z",
+ "exportedAt": "2026-12-04T14:38:23.606Z",
  "plays": [
+  {
+   "id": "pmx92xmiqal7q",
+   "court": "half",
+   "createdAt": "2026-12-04T14:38:17.145Z",
+   "kind": "Man offense",
+   "name": "Motion",
+   "note": "4 out 1 in continuity. Swing the ball, the corner on the side the ball left runs the baseline off the post's screen to the opposite block, then the wing screens down for the post to come up to the wing and pops to the corner. Every swing resets the same set with new players in each spot. Run 3 times through.",
+   "order": 0,
+   "readout": [
+    "Setup: 1 at the right slot with the ball, 2 at the left slot, 3 at the left corner, 4 at the right corner, 5 at the right block.",
+    "Frame 1: 1 passes to 2 (the left slot). Note: Time through 1 of 3.",
+    "Frame 2: 5 sets a screen at the right block. 4 cuts from the right corner to the left block.",
+    "Frame 3: 1 goes from the right slot to set a screen at the right short corner.",
+    "Frame 4: 5 cuts from the right block to the right slot.",
+    "Frame 5: 1 cuts from the right short corner to the right corner.",
+    "Frame 6: 2 passes to 5 (the right slot).",
+    "Frame 7: 4 sets a screen at the left block. 3 cuts from the left corner to the right block.",
+    "Frame 8: 2 goes from the left slot to set a screen at the left short corner.",
+    "Frame 9: 4 cuts from the left block to the left slot.",
+    "Frame 10: 2 cuts from the left short corner to the left corner.",
+    "Frame 11: 5 passes to 4 (the left slot). Note: Time through 2 of 3.",
+    "Frame 12: 3 sets a screen at the right block. 1 cuts from the right corner to the left block.",
+    "Frame 13: 5 goes from the right slot to set a screen at the right short corner.",
+    "Frame 14: 3 cuts from the right block to the right slot.",
+    "Frame 15: 5 cuts from the right short corner to the right corner.",
+    "Frame 16: 4 passes to 3 (the right slot).",
+    "Frame 17: 1 sets a screen at the left block. 2 cuts from the left corner to the right block.",
+    "Frame 18: 4 goes from the left slot to set a screen at the left short corner.",
+    "Frame 19: 1 cuts from the left block to the left slot.",
+    "Frame 20: 4 cuts from the left short corner to the left corner.",
+    "Frame 21: 3 passes to 1 (the left slot). Note: Time through 3 of 3.",
+    "Frame 22: 2 sets a screen at the right block. 5 cuts from the right corner to the left block.",
+    "Frame 23: 3 goes from the right slot to set a screen at the right short corner.",
+    "Frame 24: 2 cuts from the right block to the right slot.",
+    "Frame 25: 3 cuts from the right short corner to the right corner.",
+    "Frame 26: 1 passes to 2 (the right slot).",
+    "Frame 27: 5 sets a screen at the left block. 4 cuts from the left corner to the right block.",
+    "Frame 28: 1 goes from the left slot to set a screen at the left short corner.",
+    "Frame 29: 5 cuts from the left block to the left slot.",
+    "Frame 30: 1 cuts from the left short corner to the left corner."
+   ],
+   "setup": {
+    "ball": "1",
+    "players": {
+     "1": [
+      37.5,
+      24
+     ],
+     "2": [
+      12.5,
+      24
+     ],
+     "3": [
+      3,
+      3
+     ],
+     "4": [
+      47,
+      3
+     ],
+     "5": [
+      32,
+      7
+     ]
+    },
+    "preset": null
+   },
+   "steps": [
+    {
+     "actions": [
+      {
+       "player": "1",
+       "to": "2",
+       "type": "pass"
+      }
+     ],
+     "note": "Time through 1 of 3."
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         32,
+         7
+        ],
+        [
+         32.5,
+         5.5
+        ]
+       ],
+       "player": "5",
+       "type": "screen"
+      },
+      {
+       "path": [
+        [
+         47,
+         3
+        ],
+        [
+         41,
+         2.3
+        ],
+        [
+         34,
+         1.8
+        ],
+        [
+         28,
+         1.8
+        ],
+        [
+         22.5,
+         3
+        ],
+        [
+         19.5,
+         5
+        ],
+        [
+         18,
+         7
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         37.5,
+         24
+        ],
+        [
+         37,
+         16
+        ],
+        [
+         36,
+         9
+        ]
+       ],
+       "player": "1",
+       "type": "screen"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         32.5,
+         5.5
+        ],
+        [
+         35.5,
+         4.8
+        ],
+        [
+         39,
+         6
+        ],
+        [
+         40.8,
+         9.5
+        ],
+        [
+         40.3,
+         15
+        ],
+        [
+         38.5,
+         20.5
+        ],
+        [
+         37.5,
+         24
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         36,
+         9
+        ],
+        [
+         40.5,
+         6
+        ],
+        [
+         47,
+         3
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "player": "2",
+       "to": "5",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         18,
+         7
+        ],
+        [
+         17.5,
+         5.5
+        ]
+       ],
+       "player": "4",
+       "type": "screen"
+      },
+      {
+       "path": [
+        [
+         3,
+         3
+        ],
+        [
+         9,
+         2.3
+        ],
+        [
+         16,
+         1.8
+        ],
+        [
+         22,
+         1.8
+        ],
+        [
+         27.5,
+         3
+        ],
+        [
+         30.5,
+         5
+        ],
+        [
+         32,
+         7
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         12.5,
+         24
+        ],
+        [
+         13,
+         16
+        ],
+        [
+         14,
+         9
+        ]
+       ],
+       "player": "2",
+       "type": "screen"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         17.5,
+         5.5
+        ],
+        [
+         14.5,
+         4.8
+        ],
+        [
+         11,
+         6
+        ],
+        [
+         9.200000000000003,
+         9.5
+        ],
+        [
+         9.700000000000003,
+         15
+        ],
+        [
+         11.5,
+         20.5
+        ],
+        [
+         12.5,
+         24
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         14,
+         9
+        ],
+        [
+         9.5,
+         6
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "player": "5",
+       "to": "4",
+       "type": "pass"
+      }
+     ],
+     "note": "Time through 2 of 3."
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         32,
+         7
+        ],
+        [
+         32.5,
+         5.5
+        ]
+       ],
+       "player": "3",
+       "type": "screen"
+      },
+      {
+       "path": [
+        [
+         47,
+         3
+        ],
+        [
+         41,
+         2.3
+        ],
+        [
+         34,
+         1.8
+        ],
+        [
+         28,
+         1.8
+        ],
+        [
+         22.5,
+         3
+        ],
+        [
+         19.5,
+         5
+        ],
+        [
+         18,
+         7
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         37.5,
+         24
+        ],
+        [
+         37,
+         16
+        ],
+        [
+         36,
+         9
+        ]
+       ],
+       "player": "5",
+       "type": "screen"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         32.5,
+         5.5
+        ],
+        [
+         35.5,
+         4.8
+        ],
+        [
+         39,
+         6
+        ],
+        [
+         40.8,
+         9.5
+        ],
+        [
+         40.3,
+         15
+        ],
+        [
+         38.5,
+         20.5
+        ],
+        [
+         37.5,
+         24
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         36,
+         9
+        ],
+        [
+         40.5,
+         6
+        ],
+        [
+         47,
+         3
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "player": "4",
+       "to": "3",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         18,
+         7
+        ],
+        [
+         17.5,
+         5.5
+        ]
+       ],
+       "player": "1",
+       "type": "screen"
+      },
+      {
+       "path": [
+        [
+         3,
+         3
+        ],
+        [
+         9,
+         2.3
+        ],
+        [
+         16,
+         1.8
+        ],
+        [
+         22,
+         1.8
+        ],
+        [
+         27.5,
+         3
+        ],
+        [
+         30.5,
+         5
+        ],
+        [
+         32,
+         7
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         12.5,
+         24
+        ],
+        [
+         13,
+         16
+        ],
+        [
+         14,
+         9
+        ]
+       ],
+       "player": "4",
+       "type": "screen"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         17.5,
+         5.5
+        ],
+        [
+         14.5,
+         4.8
+        ],
+        [
+         11,
+         6
+        ],
+        [
+         9.200000000000003,
+         9.5
+        ],
+        [
+         9.700000000000003,
+         15
+        ],
+        [
+         11.5,
+         20.5
+        ],
+        [
+         12.5,
+         24
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         14,
+         9
+        ],
+        [
+         9.5,
+         6
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "player": "3",
+       "to": "1",
+       "type": "pass"
+      }
+     ],
+     "note": "Time through 3 of 3."
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         32,
+         7
+        ],
+        [
+         32.5,
+         5.5
+        ]
+       ],
+       "player": "2",
+       "type": "screen"
+      },
+      {
+       "path": [
+        [
+         47,
+         3
+        ],
+        [
+         41,
+         2.3
+        ],
+        [
+         34,
+         1.8
+        ],
+        [
+         28,
+         1.8
+        ],
+        [
+         22.5,
+         3
+        ],
+        [
+         19.5,
+         5
+        ],
+        [
+         18,
+         7
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         37.5,
+         24
+        ],
+        [
+         37,
+         16
+        ],
+        [
+         36,
+         9
+        ]
+       ],
+       "player": "3",
+       "type": "screen"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         32.5,
+         5.5
+        ],
+        [
+         35.5,
+         4.8
+        ],
+        [
+         39,
+         6
+        ],
+        [
+         40.8,
+         9.5
+        ],
+        [
+         40.3,
+         15
+        ],
+        [
+         38.5,
+         20.5
+        ],
+        [
+         37.5,
+         24
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         36,
+         9
+        ],
+        [
+         40.5,
+         6
+        ],
+        [
+         47,
+         3
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "player": "1",
+       "to": "2",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         18,
+         7
+        ],
+        [
+         17.5,
+         5.5
+        ]
+       ],
+       "player": "5",
+       "type": "screen"
+      },
+      {
+       "path": [
+        [
+         3,
+         3
+        ],
+        [
+         9,
+         2.3
+        ],
+        [
+         16,
+         1.8
+        ],
+        [
+         22,
+         1.8
+        ],
+        [
+         27.5,
+         3
+        ],
+        [
+         30.5,
+         5
+        ],
+        [
+         32,
+         7
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         12.5,
+         24
+        ],
+        [
+         13,
+         16
+        ],
+        [
+         14,
+         9
+        ]
+       ],
+       "player": "1",
+       "type": "screen"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         17.5,
+         5.5
+        ],
+        [
+         14.5,
+         4.8
+        ],
+        [
+         11,
+         6
+        ],
+        [
+         9.200000000000003,
+         9.5
+        ],
+        [
+         9.700000000000003,
+         15
+        ],
+        [
+         11.5,
+         20.5
+        ],
+        [
+         12.5,
+         24
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         14,
+         9
+        ],
+        [
+         9.5,
+         6
+        ],
+        [
+         3,
+         3
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    }
+   ],
+   "updatedAt": "2026-12-04T14:38:17.145Z"
+  },
   {
    "id": "pmvl7pqo5wbi1",
    "court": "half",
