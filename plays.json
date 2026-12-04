@@ -1,7 +1,7 @@
 {
  "format": "playbook-board",
  "version": 1,
- "exportedAt": "2026-12-04T14:38:23.606Z",
+ "exportedAt": "2026-12-04T15:10:04.306Z",
  "plays": [
   {
    "id": "pmx92xmiqal7q",
@@ -961,6 +961,854 @@
     }
    ],
    "updatedAt": "2026-12-04T14:38:17.145Z"
+  },
+  {
+   "id": "pmx93puwfw79j",
+   "court": "half",
+   "createdAt": "2026-12-04T15:09:56.751Z",
+   "kind": "Man offense",
+   "name": "5",
+   "note": "5 out. Pass, away screen, then drive and rotate: on a drive everyone rotates on the wheel, and the driver fills the opposite corner after kicking it out.",
+   "order": 1,
+   "readout": [
+    "Setup: 5 out set. 1 at the top of the key with the ball, 2 at the right wing, 3 at the left wing, 4 at the right corner, 5 at the left corner.",
+    "Frame 1: 1 passes to 2 (the right wing).",
+    "Frame 2: 1 goes from the top of the key to set a screen at the left mid-range. Note: After passing, 1 sets an away screen for 3.",
+    "Frame 3: 3 cuts from the left wing to the top of the key. 1 cuts from the left mid-range to the left wing.",
+    "Frame 4: 2 dribbles from the right wing to the middle of the lane. 1 cuts from the left wing to the left corner. 5 cuts from the left corner to the right corner. 3 cuts from the top of the key to the left wing. 4 cuts from the right corner to the right wing. Note: 2 drives middle: from the right wing into the lane, toward the left. Everyone rotates left. The left corner runs under the hoop to the opposite corner.",
+    "Frame 5: 2 passes to 3 (the left wing).",
+    "Frame 6: 4 cuts from the right wing to the top of the key. 5 cuts from the right corner to the right wing. 2 cuts from the middle of the lane to the right corner. Note: Fill up the wheel. The driver fills the right corner.",
+    "Frame 7: 3 dribbles from the left wing to the left block. 4 cuts from the top of the key to the left wing. 5 cuts from the right wing to the top of the key. 2 cuts from the right corner to the right wing. Note: 3 drives baseline: down the left side along the end line toward the rim. Everyone rotates left. The left corner has the option to run under; this time 1 stays.",
+    "Frame 8: 3 passes to 2 (the right wing).",
+    "Frame 9: 3 cuts from the left block to the right corner. Note: The driver fills the opposite (right) corner.",
+    "Frame 10: 2 passes to 3 (the right corner).",
+    "Frame 11: 3 dribbles from the right corner to the right block. 4 cuts from the left wing to the middle of the lane. 5 cuts from the top of the key to the right wing. 2 cuts from the right wing to the right corner. Note: 3 drives baseline: from the corner along the end line toward the rim. The opposite wing cuts to the middle of the paint, the left corner stays, and the top and right wing rotate one spot right.",
+    "Frame 12: 3 passes to 2 (the right corner).",
+    "Frame 13: 1 cuts from the left corner to the top of the key. 3 cuts from the right block to the left corner. 4 cuts from the middle of the lane to the left wing. Note: Fill: the left corner fills up the wheel to the farthest spot (the top). From the paint, the driver fills the opposite corner and the cutter fills up to the wing.",
+    "Frame 14: 2 passes to 5 (the right wing).",
+    "Frame 15: 5 dribbles from the right wing to the middle of the lane. 4 cuts from the left wing to the left corner. 3 cuts from the left corner to the right corner. 1 cuts from the top of the key to the left wing. 2 cuts from the right corner to the right wing. Note: 5 drives middle: from the right wing into the lane, toward the left. Everyone rotates left like before.",
+    "Frame 16: 5 passes to 1 (the left wing).",
+    "Frame 17: 2 cuts from the right wing to the top of the key. 3 cuts from the right corner to the right wing. 5 cuts from the middle of the lane to the right corner. Note: Fill up the wheel. The driver fills the right corner. Back in the 5 out spots."
+   ],
+   "setup": {
+    "ball": "1",
+    "players": {
+     "1": [
+      25,
+      28
+     ],
+     "2": [
+      43,
+      17
+     ],
+     "3": [
+      7,
+      17
+     ],
+     "4": [
+      46,
+      3
+     ],
+     "5": [
+      4,
+      3
+     ]
+    },
+    "preset": "5 out"
+   },
+   "steps": [
+    {
+     "actions": [
+      {
+       "player": "1",
+       "to": "2",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         25,
+         28
+        ],
+        [
+         18,
+         25
+        ],
+        [
+         11.5,
+         19
+        ]
+       ],
+       "player": "1",
+       "type": "screen"
+      }
+     ],
+     "note": "After passing, 1 sets an away screen for 3."
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         7,
+         17
+        ],
+        [
+         8.5,
+         21.5
+        ],
+        [
+         13,
+         25
+        ],
+        [
+         19,
+         27.5
+        ],
+        [
+         25,
+         28
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         11.5,
+         19
+        ],
+        [
+         8.5,
+         17.5
+        ],
+        [
+         7,
+         17
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         43,
+         17
+        ],
+        [
+         38,
+         15.5
+        ],
+        [
+         33,
+         14
+        ],
+        [
+         29.5,
+         13.2
+        ],
+        [
+         27,
+         13
+        ]
+       ],
+       "player": "2",
+       "type": "dribble"
+      },
+      {
+       "path": [
+        [
+         7,
+         17
+        ],
+        [
+         5,
+         10
+        ],
+        [
+         4,
+         3
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         4,
+         3
+        ],
+        [
+         12,
+         2
+        ],
+        [
+         25,
+         1.2
+        ],
+        [
+         38,
+         2
+        ],
+        [
+         46,
+         3
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         25,
+         28
+        ],
+        [
+         16,
+         25.5
+        ],
+        [
+         10,
+         21.5
+        ],
+        [
+         7,
+         17
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         46,
+         3
+        ],
+        [
+         45.5,
+         10
+        ],
+        [
+         43,
+         17
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      }
+     ],
+     "note": "2 drives middle: from the right wing into the lane, toward the left. Everyone rotates left. The left corner runs under the hoop to the opposite corner."
+    },
+    {
+     "actions": [
+      {
+       "player": "2",
+       "to": "3",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         43,
+         17
+        ],
+        [
+         40,
+         21.5
+        ],
+        [
+         34,
+         25.5
+        ],
+        [
+         25,
+         28
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         46,
+         3
+        ],
+        [
+         45.5,
+         10
+        ],
+        [
+         43,
+         17
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         27,
+         13
+        ],
+        [
+         33,
+         8
+        ],
+        [
+         40,
+         4
+        ],
+        [
+         46,
+         3
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": "Fill up the wheel. The driver fills the right corner."
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         7,
+         17
+        ],
+        [
+         8.5,
+         11
+        ],
+        [
+         11,
+         6
+        ],
+        [
+         15,
+         3.5
+        ],
+        [
+         20,
+         4.5
+        ]
+       ],
+       "player": "3",
+       "type": "dribble"
+      },
+      {
+       "path": [
+        [
+         25,
+         28
+        ],
+        [
+         16,
+         25.5
+        ],
+        [
+         10,
+         21.5
+        ],
+        [
+         7,
+         17
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         43,
+         17
+        ],
+        [
+         40,
+         21.5
+        ],
+        [
+         34,
+         25.5
+        ],
+        [
+         25,
+         28
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         46,
+         3
+        ],
+        [
+         45.5,
+         10
+        ],
+        [
+         43,
+         17
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": "3 drives baseline: down the left side along the end line toward the rim. Everyone rotates left. The left corner has the option to run under; this time 1 stays."
+    },
+    {
+     "actions": [
+      {
+       "player": "3",
+       "to": "2",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         20,
+         4.5
+        ],
+        [
+         25,
+         2
+        ],
+        [
+         33,
+         2.2
+        ],
+        [
+         40,
+         3
+        ],
+        [
+         46,
+         3
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      }
+     ],
+     "note": "The driver fills the opposite (right) corner."
+    },
+    {
+     "actions": [
+      {
+       "player": "2",
+       "to": "3",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         46,
+         3
+        ],
+        [
+         41,
+         2.6
+        ],
+        [
+         35,
+         2.8
+        ],
+        [
+         30.5,
+         4
+        ],
+        [
+         28.5,
+         5.5
+        ]
+       ],
+       "player": "3",
+       "type": "dribble"
+      },
+      {
+       "path": [
+        [
+         7,
+         17
+        ],
+        [
+         13,
+         15
+        ],
+        [
+         19,
+         13
+        ],
+        [
+         25,
+         12
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         25,
+         28
+        ],
+        [
+         34,
+         25.5
+        ],
+        [
+         40,
+         21.5
+        ],
+        [
+         43,
+         17
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         43,
+         17
+        ],
+        [
+         45.5,
+         10
+        ],
+        [
+         46,
+         3
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": "3 drives baseline: from the corner along the end line toward the rim. The opposite wing cuts to the middle of the paint, the left corner stays, and the top and right wing rotate one spot right."
+    },
+    {
+     "actions": [
+      {
+       "player": "3",
+       "to": "2",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         4,
+         3
+        ],
+        [
+         8,
+         15
+        ],
+        [
+         14,
+         24
+        ],
+        [
+         25,
+         28
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         28.5,
+         5.5
+        ],
+        [
+         24,
+         2
+        ],
+        [
+         14,
+         2
+        ],
+        [
+         4,
+         3
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         25,
+         12
+        ],
+        [
+         16,
+         14
+        ],
+        [
+         7,
+         17
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      }
+     ],
+     "note": "Fill: the left corner fills up the wheel to the farthest spot (the top). From the paint, the driver fills the opposite corner and the cutter fills up to the wing."
+    },
+    {
+     "actions": [
+      {
+       "player": "2",
+       "to": "5",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         43,
+         17
+        ],
+        [
+         38,
+         15.5
+        ],
+        [
+         33,
+         14
+        ],
+        [
+         29.5,
+         13.2
+        ],
+        [
+         27,
+         13
+        ]
+       ],
+       "player": "5",
+       "type": "dribble"
+      },
+      {
+       "path": [
+        [
+         7,
+         17
+        ],
+        [
+         5,
+         10
+        ],
+        [
+         4,
+         3
+        ]
+       ],
+       "player": "4",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         4,
+         3
+        ],
+        [
+         12,
+         2
+        ],
+        [
+         25,
+         1.2
+        ],
+        [
+         38,
+         2
+        ],
+        [
+         46,
+         3
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         25,
+         28
+        ],
+        [
+         16,
+         25.5
+        ],
+        [
+         10,
+         21.5
+        ],
+        [
+         7,
+         17
+        ]
+       ],
+       "player": "1",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         46,
+         3
+        ],
+        [
+         45.5,
+         10
+        ],
+        [
+         43,
+         17
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      }
+     ],
+     "note": "5 drives middle: from the right wing into the lane, toward the left. Everyone rotates left like before."
+    },
+    {
+     "actions": [
+      {
+       "player": "5",
+       "to": "1",
+       "type": "pass"
+      }
+     ],
+     "note": ""
+    },
+    {
+     "actions": [
+      {
+       "path": [
+        [
+         43,
+         17
+        ],
+        [
+         40,
+         21.5
+        ],
+        [
+         34,
+         25.5
+        ],
+        [
+         25,
+         28
+        ]
+       ],
+       "player": "2",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         46,
+         3
+        ],
+        [
+         45.5,
+         10
+        ],
+        [
+         43,
+         17
+        ]
+       ],
+       "player": "3",
+       "type": "cut"
+      },
+      {
+       "path": [
+        [
+         27,
+         13
+        ],
+        [
+         33,
+         8
+        ],
+        [
+         40,
+         4
+        ],
+        [
+         46,
+         3
+        ]
+       ],
+       "player": "5",
+       "type": "cut"
+      }
+     ],
+     "note": "Fill up the wheel. The driver fills the right corner. Back in the 5 out spots."
+    }
+   ],
+   "updatedAt": "2026-12-04T15:09:56.751Z"
   },
   {
    "id": "pmvl7pqo5wbi1",
